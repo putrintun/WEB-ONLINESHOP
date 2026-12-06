@@ -8,7 +8,7 @@
             echo "<script>alert('Password tidak boleh kosong');location.href='login_petugas.php';</script>";
         }else{
             include "koneksi.php";
-            $qry_login=mysqli_query($conn,"SELECT * FROM petugas WHERE username = '".$username."' and password = '".md5($password)."'");
+            $qry_login=mysqli_query($conn,"SELECT * FROM petugas WHERE username = '".mysqli_real_escape_string($conn,$username)."' and password = '".md5($password)."'");
             if(mysqli_num_rows($qry_login)>0){
                 $dt_login=mysqli_fetch_array($qry_login);
                 session_start();

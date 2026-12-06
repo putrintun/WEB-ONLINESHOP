@@ -3,7 +3,7 @@
         $username=$_POST['username'];
         $password=$_POST['password'];
         include "koneksi.php";
-        $qry_login=mysqli_query($conn,"SELECT * FROM pelanggan WHERE username = '".$username."' and password = '".md5($password)."'");
+        $qry_login=mysqli_query($conn,"SELECT * FROM pelanggan WHERE username = '".mysqli_real_escape_string($conn,$username)."' and password = '".md5($password)."'");
         if(mysqli_num_rows($qry_login)>0){
             $dt_login=mysqli_fetch_array($qry_login);
             session_start();
